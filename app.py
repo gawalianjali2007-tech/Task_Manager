@@ -38,16 +38,6 @@ with open("style.css") as f:
 # Main heading
 st.title("📋 My Task Manager")
 st.caption("Plan your day. Track your progress. Get things done.")
-
-
-# Daily Motivation
-st.info(f"💡 Daily Motivation: {get_daily_quote()}")
-
-
-# Daily Productivity Streak
-streak = get_productivity_streak()
-st.metric("🔥 Daily Productivity Streak", f"{streak} Days")
-
 # Upcoming Deadline Reminders
 st.divider()
 st.header("🔔 Upcoming Deadline Reminders")
@@ -119,6 +109,57 @@ if not (
     st.success("🎉 No upcoming deadlines. You're all caught up!")
 
 st.divider()
+# Smart Scheduling
+st.divider()
+st.header("🧠 Smart Schedule")
+st.caption("Automatically recommends which task to complete first.")
+
+pending_schedule = [
+    task for task in get_all_tasks()
+    if task["status"] != "Completed"
+]
+
+priority_order = {
+    "High": 1,
+    "Medium": 2,
+    "Low": 3
+}
+
+pending_schedule.sort(
+    key=lambda task: (
+        task["due_date"] or "9999-12-31",
+        priority_order.get(task["priority"], 2)
+    )
+)
+
+if pending_schedule:
+
+    st.write("📌 Recommended task order:")
+
+    for index, task in enumerate(pending_schedule, start=1):
+
+        st.write(
+            f"**{index}. {task['title']}**"
+        )
+
+        st.caption(
+            f"Priority: {task['priority']} | "
+            f"Deadline: {task['due_date'] or 'Not set'}"
+        )
+
+else:
+    st.success("All tasks are completed! 🎉")
+
+st.divider()
+# Daily Motivation
+st.info(f"💡 Daily Motivation: {get_daily_quote()}")
+
+
+# Daily Productivity Streak
+streak = get_productivity_streak()
+st.metric("🔥 Daily Productivity Streak", f"{streak} Days")
+
+
 
 
 # Dashboard statistics
@@ -262,48 +303,7 @@ st.divider()
 
 
 # My Tasks Section
-# Smart Scheduling
-st.divider()
-st.header("🧠 Smart Schedule")
-st.caption("Automatically recommends which task to complete first.")
 
-pending_schedule = [
-    task for task in get_all_tasks()
-    if task["status"] != "Completed"
-]
-
-priority_order = {
-    "High": 1,
-    "Medium": 2,
-    "Low": 3
-}
-
-pending_schedule.sort(
-    key=lambda task: (
-        task["due_date"] or "9999-12-31",
-        priority_order.get(task["priority"], 2)
-    )
-)
-
-if pending_schedule:
-
-    st.write("📌 Recommended task order:")
-
-    for index, task in enumerate(pending_schedule, start=1):
-
-        st.write(
-            f"**{index}. {task['title']}**"
-        )
-
-        st.caption(
-            f"Priority: {task['priority']} | "
-            f"Deadline: {task['due_date'] or 'Not set'}"
-        )
-
-else:
-    st.success("All tasks are completed! 🎉")
-
-st.divider()
 st.header("📝 My Tasks")
 
 tasks = get_all_tasks()
