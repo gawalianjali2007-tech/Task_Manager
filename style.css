@@ -1,0 +1,79 @@
+
+/* Main application background */
+.stApp {
+    background: #0B1120;
+    color: #E5E7EB;
+}
+
+/* Main content */
+.block-container {
+    padding-top: 2rem;
+    max-width: 1200px;
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: #F1F5F9 !important;
+    font-weight: 700;
+}
+
+/* Paragraphs and labels */
+p, label, .stMarkdown {
+    color: #CBD5E1;
+}
+
+/* Cards */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: #151F32;
+    border: 1px solid #26354D;
+    border-radius: 14px;
+    padding: 12px;
+}
+
+/* Input fields */
+.stTextInput input,
+.stTextArea textarea,
+.stDateInput input {
+    background: #1E293B !important;
+    color: white !important;
+    border: 1px solid #334155 !important;
+    border-radius: 9px !important;
+}
+
+/* Buttons */
+.stButton button,
+.stFormSubmitButton button {
+    background: #6475D9;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: 600;
+    padding: 8px 18px;
+}
+
+.stButton button:hover,
+.stFormSubmitButton button:hover {
+    background: #8290F0;
+    color: white;
+}
+
+/* Select boxes */
+.stSelectbox div[data-baseweb="select"] {
+    background: #1E293B;
+    border-radius: 9px;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background: #111827;
+}
+
+/* Divider */
+hr {
+    border-color: #26354D;
+}
+
+/* Success and warning messages */
+div[data-testid="stAlert"] {
+    border-radius: 10px;
+}
