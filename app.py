@@ -262,6 +262,48 @@ st.divider()
 
 
 # My Tasks Section
+# Smart Scheduling
+st.divider()
+st.header("🧠 Smart Schedule")
+st.caption("Automatically recommends which task to complete first.")
+
+pending_schedule = [
+    task for task in get_all_tasks()
+    if task["status"] != "Completed"
+]
+
+priority_order = {
+    "High": 1,
+    "Medium": 2,
+    "Low": 3
+}
+
+pending_schedule.sort(
+    key=lambda task: (
+        task["due_date"] or "9999-12-31",
+        priority_order.get(task["priority"], 2)
+    )
+)
+
+if pending_schedule:
+
+    st.write("📌 Recommended task order:")
+
+    for index, task in enumerate(pending_schedule, start=1):
+
+        st.write(
+            f"**{index}. {task['title']}**"
+        )
+
+        st.caption(
+            f"Priority: {task['priority']} | "
+            f"Deadline: {task['due_date'] or 'Not set'}"
+        )
+
+else:
+    st.success("All tasks are completed! 🎉")
+
+st.divider()
 st.header("📝 My Tasks")
 
 tasks = get_all_tasks()
