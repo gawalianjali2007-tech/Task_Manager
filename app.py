@@ -48,6 +48,78 @@ st.info(f"💡 Daily Motivation: {get_daily_quote()}")
 streak = get_productivity_streak()
 st.metric("🔥 Daily Productivity Streak", f"{streak} Days")
 
+# Upcoming Deadline Reminders
+st.divider()
+st.header("🔔 Upcoming Deadline Reminders")
+
+reminder_tasks = get_all_tasks()
+
+pending_reminders = [
+    task for task in reminder_tasks
+    if task["status"] != "Completed"
+    and task["due_date"]
+]
+
+today_date = date.today()
+
+overdue_reminders = []
+today_reminders = []
+tomorrow_reminders = []
+upcoming_reminders = []
+
+for task in pending_reminders:
+
+    days_left = (
+        date.fromisoformat(task["due_date"]) - today_date
+    ).days
+
+    if days_left < 0:
+        overdue_reminders.append(task)
+
+    elif days_left == 0:
+        today_reminders.append(task)
+
+    elif days_left == 1:
+        tomorrow_reminders.append(task)
+
+    elif days_left <= 7:
+        upcoming_reminders.append(task)
+
+
+if overdue_reminders:
+    st.error("⚠️ Overdue Tasks")
+
+    for task in overdue_reminders:
+        st.write(f"• {task['title']} — {task['due_date']}")
+
+if today_reminders:
+    st.warning("🔔 Due Today")
+
+    for task in today_reminders:
+        st.write(f"• {task['title']}")
+
+if tomorrow_reminders:
+    st.info("📅 Due Tomorrow")
+
+    for task in tomorrow_reminders:
+        st.write(f"• {task['title']}")
+
+if upcoming_reminders:
+    st.info("⏳ Upcoming Within 7 Days")
+
+    for task in upcoming_reminders:
+        st.write(f"• {task['title']} — {task['due_date']}")
+
+if not (
+    overdue_reminders
+    or today_reminders
+    or tomorrow_reminders
+    or upcoming_reminders
+):
+    st.success("🎉 No upcoming deadlines. You're all caught up!")
+
+st.divider()
+
 
 # Dashboard statistics
 tasks = get_all_tasks()
